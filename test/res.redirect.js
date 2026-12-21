@@ -10,12 +10,12 @@ describe('res', function(){
       var app = express();
 
       app.use(function(req, res){
-        res.redirect('http://google.com');
+        res.redirect('https://google.com');
       });
 
       request(app)
       .get('/')
-      .expect('location', 'http://google.com')
+      .expect('location', 'https://google.com')
       .expect(302, done)
     })
 
