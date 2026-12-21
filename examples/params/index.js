@@ -22,7 +22,7 @@ var users = [
 
 app.param(['to', 'from'], function(req, res, next, num, name){
   req.params[name] = parseInt(num, 10);
-  if( isNaN(req.params[name]) ){
+  if( Number.isNaN(req.params[name]) ){
     next(createError(400, 'failed to parseInt '+num));
   } else {
     next();
