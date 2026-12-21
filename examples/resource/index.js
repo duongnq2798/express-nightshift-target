@@ -20,7 +20,7 @@ app.resource = function(path, obj) {
   });
   this.get(path + '/:id', obj.show);
   this.delete(path + '/:id', function(req, res){
-    var id = parseInt(req.params.id, 10);
+    var id = Number.parseInt(req.params.id, 10);
     obj.destroy(req, res, id);
   });
 };
