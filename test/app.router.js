@@ -409,7 +409,7 @@ describe('app.router', function () {
 
       app.use(/\/user\/id:(\d+)/, function (req, res, next) {
         router(req, res, function (err) {
-          var keys = Object.keys(req.params).sort();
+          var keys = Object.keys(req.params).sort(function (a, b) { return a.localeCompare(b) });
           res.send(keys.map(function (k) { return [k, req.params[k]] }));
         });
       });
